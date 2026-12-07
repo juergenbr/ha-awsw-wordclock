@@ -3,6 +3,7 @@
 Sets up the 12 extra-word switches, the status/color sensors and
 registers the Lovelace preview card as a dashboard resource.
 """
+
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import aiohttp_client

@@ -1,13 +1,12 @@
 """Polling sensors for the AWSW WordClock status API (:2023)."""
+
 import logging
 
 import aiohttp
 from homeassistant.components.sensor import SensorEntity
-from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.event import async_track_time_interval
-from datetime import timedelta
+from homeassistant.core import HomeAssistant
 
-from .const import DOMAIN, CONTROL_PORT, STATUS_SCAN_INTERVAL, COLOR_SCAN_INTERVAL
+from .const import DOMAIN, CONTROL_PORT
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -19,7 +18,9 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities):
     base = f"http://{ip}:{CONTROL_PORT}"
 
     async def fetch(path):
-        async with session.get(base + path, timeout=aiohttp.ClientTimeout(total=10)) as r:
+        async with session.get(
+            base + path, timeout=aiohttp.ClientTimeout(total=10)
+        ) as r:
             return await r.text()
 
     entities = [WordClockStatusSensor(fetch)]

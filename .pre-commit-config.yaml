@@ -1,0 +1,32 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.0
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-json
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+  - repo: local
+    hooks:
+      - id: node-syntax
+        name: node --check (JS syntax)
+        entry: node --check
+        language: system
+        files: \.js$
+      - id: prettier
+        name: prettier --check
+        entry: npx --yes prettier@3.6.2 --check
+        language: system
+        types_or: [javascript, json, yaml, markdown]
+      - id: markdownlint
+        name: markdownlint-cli2
+        entry: npx --yes markdownlint-cli2@0.18.1
+        language: system
+        files: \.md$

@@ -90,14 +90,21 @@ LANGUAGE_WORDS = {
     },
 }
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities):
+
+async def async_setup_entry(
+    hass: HomeAssistant, entry: ConfigEntry, async_add_entities
+):
     """Set up WordClock switches from a config entry."""
     ip_address = entry.data["ip_address"]
     language = entry.data.get("language", "German")
     device_id = f"wordclock_{ip_address.replace('.', '_')}"
     switches = []
 
-    LOGGER.info("Setting up WordClock switches for IP: %s with language: %s", ip_address, language)
+    LOGGER.info(
+        "Setting up WordClock switches for IP: %s with language: %s",
+        ip_address,
+        language,
+    )
 
     words = LANGUAGE_WORDS.get(language, {})
     if not words:
@@ -106,7 +113,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
 
     for word_id, word_name in words.items():
         LOGGER.debug("Adding switch for Word %s (ID: %d)", word_name, word_id)
-        switches.append(WordClockSwitch(hass, ip_address, word_id, word_name, device_id))
+        switches.append(
+            WordClockSwitch(hass, ip_address, word_id, word_name, device_id)
+        )
 
     async_add_entities(switches)
 
@@ -176,11 +185,19 @@ class WordClockSwitch(SwitchEntity):
                 if response.status == 200:
                     self._is_on = (await response.text()).strip() == "1"
                 else:
-                    LOGGER.error("Failed to fetch status for Word %s (HTTP %d)", self._name, response.status)
+                    LOGGER.error(
+                        "Failed to fetch status for Word %s (HTTP %d)",
+                        self._name,
+                        response.status,
+                    )
         except aiohttp.ClientError as e:
-            LOGGER.error("HTTP request to fetch status for Word %s failed: %s", self._name, e)
+            LOGGER.error(
+                "HTTP request to fetch status for Word %s failed: %s", self._name, e
+            )
         except Exception as e:
-            LOGGER.error("Unexpected error during status update for Word %s: %s", self._name, e)
+            LOGGER.error(
+                "Unexpected error during status update for Word %s: %s", self._name, e
+            )
 
         self.async_write_ha_state()
 
@@ -194,7 +211,9 @@ class WordClockSwitch(SwitchEntity):
         try:
             async with session.get(url) as response:
                 if response.status != 200:
-                    LOGGER.error("Request to %s failed with HTTP %d", url, response.status)
+                    LOGGER.error(
+                        "Request to %s failed with HTTP %d", url, response.status
+                    )
         except aiohttp.ClientError as e:
             LOGGER.error("HTTP request to %s failed: %s", url, e)
         except Exception as e:

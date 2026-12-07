@@ -17,6 +17,7 @@ Everything runs locally — no cloud.
 2. Install "AWSW WordClock", restart Home Assistant
 3. Settings → Devices & Services → Add Integration → **AWSW WordClock** → enter the clock IP (e.g. `192.168.20.252`)
 4. Add the card to a dashboard:
+
    ```yaml
    type: custom:wordclock-card
    status_sensor: sensor.awsw_wordclock_status
