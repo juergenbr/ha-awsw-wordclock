@@ -1,7 +1,7 @@
 {
   "domain": "awsw_wordclock",
   "name": "AWSW WordClock",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "documentation": "https://github.com/juergenbr/ha-awsw-wordclock",
   "issue_tracker": "https://github.com/juergenbr/ha-awsw-wordclock/issues",
   "codeowners": ["@juergenbr"],
