@@ -185,19 +185,38 @@ class WordClockCard extends HTMLElement {
         </div>
       </ha-card>`;
     const grid = this.querySelector(".wc-grid");
+    this._grid = grid;
     this._cells = [];
     for (let i = 0; i < 256; i++) {
       const d = document.createElement("div");
       d.textContent = LAYOUT[(i / 16) | 0][i % 16];
       d.style.cssText =
-        "display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;font-weight:700;font-size:clamp(7px,1.6vw,13px);color:#4b515c;border-radius:2px";
+        "display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;font-weight:700;color:#4b515c;border-radius:2px";
       grid.appendChild(d);
       this._cells.push(d);
     }
+    // Font size must follow the grid's real rendered width (the HA sidebar
+    // narrows the dashboard column), not the viewport, so the 16x16 matrix
+    // always fits its cells. vw units stay constant when the sidebar opens.
+    this._fit = () => {
+      const w = grid.clientWidth - 20; // 10px padding on each side
+      const cell = (w - 15) / 16; // 15 gaps of 1px
+      const fs = Math.max(6, Math.min(13, cell * 0.52));
+      for (const c of this._cells) c.style.fontSize = fs + "px";
+    };
+    if (typeof ResizeObserver !== "undefined") {
+      this._ro = new ResizeObserver(() => this._fit());
+      this._ro.observe(grid);
+    }
+    this._fit();
     this._timer = setInterval(() => this._render(), this._refresh);
+  }
+  connectedCallback() {
+    if (this._grid) this._fit();
   }
   _render() {
     if (!this._hass) return;
+    if (this._grid && this._grid.clientWidth) this._fit();
     const st = this._hass.states[this._statusSensor];
     const errEl = this.querySelector(".wc-err");
     if (!st || st.state === "unavailable" || st.state === "unknown") {
@@ -250,6 +269,7 @@ class WordClockCard extends HTMLElement {
   }
   disconnectedCallback() {
     clearInterval(this._timer);
+    if (this._ro) this._ro.disconnect();
   }
   getCardSize() {
     return 4;
