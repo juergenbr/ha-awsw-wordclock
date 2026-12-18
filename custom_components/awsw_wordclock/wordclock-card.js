@@ -180,7 +180,7 @@ class WordClockCard extends HTMLElement {
       <ha-card header="${this._title}">
         <div style="padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px">
           <div class="wc-time" style="font-weight:700;font-size:20px"></div>
-          <div class="wc-grid" style="display:grid;grid-template-columns:repeat(16,1fr);gap:1px;width:100%;max-width:470px;aspect-ratio:1/1;background:#1b1e25;border-radius:16px;padding:10px"></div>
+          <div class="wc-grid" style="display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:1px;width:100%;min-width:0;max-width:470px;aspect-ratio:1/1;background:#1b1e25;border-radius:16px;padding:10px"></div>
           <div class="wc-err" style="color:var(--danger-color,#b42318);font-size:12px"></div>
         </div>
       </ha-card>`;
@@ -191,7 +191,7 @@ class WordClockCard extends HTMLElement {
       const d = document.createElement("div");
       d.textContent = LAYOUT[(i / 16) | 0][i % 16];
       d.style.cssText =
-        "display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;font-weight:700;color:#4b515c;border-radius:2px";
+        "display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;overflow:hidden;font-weight:700;color:#4b515c;border-radius:2px";
       grid.appendChild(d);
       this._cells.push(d);
     }
